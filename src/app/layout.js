@@ -79,6 +79,18 @@ export default function RootLayout({ children }) {
     <html lang="en">
 
       <head>
+        {/* Google Tag Manager (GTM-TFSRFMBB) — raw tags so it sits in <head> as early as possible */}
+        <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TFSRFMBB" />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              window.dataLayer = window.dataLayer || [];
+              window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+              function gtag(){dataLayer.push(arguments);}
+              gtag('js', new Date());
+            `,
+          }}
+        />
         {/* Google tag (gtag.js) */}
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-J275GJYG46"
