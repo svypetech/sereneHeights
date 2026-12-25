@@ -12,7 +12,9 @@ function todayInPakistan() {
   }).format(new Date());
 }
 
+// Set "hidden": true in a post's JSON to take it offline without deleting it
 function isPublished(post, asOf = todayInPakistan()) {
+  if (post?.hidden) return false;
   return Boolean(post?.date) && post.date <= asOf;
 }
 
